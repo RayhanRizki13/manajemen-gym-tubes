@@ -1,0 +1,385 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — GYM GACOR</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body class="dashboard-page">
+
+  <main class="page-wrap">
+
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-icon">G</span>
+        <span>GYM <b>GACOR</b></span>
+      </a>
+
+      <div class="top-actions">
+        <span class="member-label">MEMBER AREA</span>
+        <button class="logout-button" id="logout">Keluar</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-overlay"></div>
+
+      <div class="hero-content">
+        <span class="eyebrow">WELCOME TO GYM GACOR</span>
+        <h1 id="greeting">Hai, member!</h1>
+        <h2>BUILD YOUR<br>STRONGER SELF.</h2>
+        <p>
+          Tidak ada hasil tanpa usaha. Mulai latihanmu,
+          jaga konsistensi, dan capai target terbaikmu.
+        </p>
+        <a class="primary-button" href="/shop.html">
+          Jelajahi paket gym
+        </a>
+      </div>
+
+      <div class="hero-footer">
+        <span>TRAIN HARD · STAY CONSISTENT</span>
+        <span>GYM GACOR — EST. 2026</span>
+      </div>
+    </section>
+
+    <section class="dashboard-content">
+
+      <div class="content-heading">
+        <div>
+          <span class="eyebrow">YOUR PERSONAL SPACE</span>
+          <h2>Dashboard</h2>
+          <p>Semua kebutuhan gym kamu dalam satu tempat.</p>
+        </div>
+        <span class="live-status"><i></i> MEMBER ACTIVE AREA</span>
+      </div>
+
+      <div class="dashboard-layout">
+
+        <section class="main-column">
+          <div class="menu-grid">
+
+            <article class="menu-card">
+              <div class="menu-card-top">
+                <span class="menu-number">01</span>
+                
+              </div>
+              <div class="menu-icon">PAKET</div>
+              <h3>Paket Gym</h3>
+              <p>Lihat pilihan paket latihan, durasi, dan harga membership.</p>
+              <button class="menu-button" data-page="paket">
+                Lihat paket
+              </button>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-card-top">
+                <span class="menu-number">02</span>
+                
+              </div>
+              <div class="menu-icon">MEMBER</div>
+              <h3>Membership Saya</h3>
+              <p>Periksa status dan informasi masa aktif keanggotaan.</p>
+              <button class="menu-button" data-page="membership">
+                Lihat membership
+              </button>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-card-top">
+                <span class="menu-number">03</span>
+                
+              </div>
+              <div class="menu-icon">TRANSAKSI</div>
+              <h3>Riwayat Transaksi</h3>
+              <p>Lihat daftar pembelian dan pembayaran yang pernah dilakukan.</p>
+              <button class="menu-button" data-page="transaksi">
+                Buka transaksi
+              </button>
+            </article>
+
+            <article class="menu-card">
+              <div class="menu-card-top">
+                <span class="menu-number">04</span>
+                
+              </div>
+              <div class="menu-icon">JADWAL</div>
+              <h3>Jadwal Latihan</h3>
+              <p>Temukan informasi jadwal kelas dan sesi latihan gym.</p>
+              <button class="menu-button" data-page="jadwal">
+                Lihat jadwal
+              </button>
+            </article>
+
+            <article class="menu-card shop-card">
+              <div class="menu-card-top">
+                <span class="menu-number">05</span>
+                
+              </div>
+              <div class="menu-icon">STORE</div>
+              <h3>Paket & Merchandise</h3>
+              <p>Temukan perlengkapan gym dan pilihan produk untuk latihanmu.</p>
+              <a class="menu-button" href="/shop.html">
+                Belanja sekarang
+              </a>
+            </article>
+
+            <article class="menu-card admin-card" id="admin-payment-card" hidden>
+              <div class="menu-card-top">
+                <span class="menu-number">06</span>
+                
+              </div>
+              <div class="menu-icon">ADMIN</div>
+              <h3>Verifikasi Pembayaran</h3>
+              <p>Periksa bukti transfer dan kelola pembayaran member.</p>
+              <a class="menu-button" href="/admin-payments.html">
+                Buka panel admin
+              </a>
+            </article>
+
+          </div>
+
+          <section class="data-panel" id="panel">
+            <div class="panel-header">
+              <div>
+                <span class="eyebrow">INFORMATION</span>
+                <h2 id="panel-title">Informasi</h2>
+              </div>
+              <button class="back-button" id="back">Kembali</button>
+            </div>
+            <div id="panel-content" class="panel-content">
+              Pilih menu di atas untuk melihat informasi.
+            </div>
+          </section>
+        </section>
+
+        <aside class="profile-card">
+          <div class="profile-cover">
+            <span>GYM GACOR</span>
+          </div>
+
+          <div class="profile-body">
+            <div class="profile-avatar" id="avatar">G</div>
+
+            <span class="eyebrow">YOUR ACCOUNT</span>
+            <h3 id="profile-name">Profil Member</h3>
+            <span class="role-label" id="profile-role">Member Gym</span>
+
+            <div class="profile-divider"></div>
+
+            <div class="profile-info">
+              <span>Email akun</span>
+              <strong id="profile-email">-</strong>
+            </div>
+
+            <div class="profile-message">
+              <span>KEEP MOVING</span>
+              <strong>Progress takes time.</strong>
+              <p>Terus bergerak. Setiap latihan punya arti.</p>
+            </div>
+
+            <a href="/shop.html" class="profile-shop-link">
+              Butuh perlengkapan gym?
+            </a>
+          </div>
+
+          <div class="profile-footer">
+            GYM GACOR · MEMBER AREA
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 GYM GACOR</span>
+      <span>TRAIN HARD. LIVE STRONG.</span>
+    </footer>
+
+  </main>
+
+  <script>
+    const token = sessionStorage.getItem('gymToken');
+    const userData = sessionStorage.getItem('gymUser');
+
+    if (!token || !userData) {
+      window.location.replace('/');
+    }
+
+    let user = null;
+
+    try {
+      user = JSON.parse(userData);
+    } catch (error) {
+      sessionStorage.clear();
+      window.location.replace('/');
+    }
+
+    if (user) {
+      const displayName = user.nama || user.name || 'Member';
+
+      document.querySelector('#greeting').textContent =
+        `Hai, ${displayName}!`;
+
+      document.querySelector('#profile-name').textContent =
+        displayName;
+
+      document.querySelector('#profile-role').textContent =
+        user.role === 'ADMIN' ? 'Administrator' : 'Member Gym';
+
+      document.querySelector('#profile-email').textContent =
+        user.email || 'Email belum tersedia';
+
+      document.querySelector('#avatar').textContent =
+        displayName.trim().charAt(0).toUpperCase();
+
+      if (user.role === 'ADMIN') {
+        document.querySelector('#admin-payment-card').hidden = false;
+      }
+    }
+
+    const panel = document.querySelector('#panel');
+    const panelTitle = document.querySelector('#panel-title');
+    const panelContent = document.querySelector('#panel-content');
+
+    document.querySelector('#logout').addEventListener('click', () => {
+      sessionStorage.removeItem('gymToken');
+      sessionStorage.removeItem('gymUser');
+      window.location.replace('/');
+    });
+
+    document.querySelector('#back').addEventListener('click', () => {
+      panel.classList.remove('visible');
+    });
+
+    const routes = {
+      paket: {
+        title: 'Daftar Paket Gym',
+        url: () => '/api/features/paket'
+      },
+      jadwal: {
+        title: 'Jadwal Latihan',
+        url: () => '/api/features/jadwal'
+      },
+      membership: {
+        title: 'Membership Saya',
+        url: () => `/api/features/membership/${encodeURIComponent(user.user_id ?? user.userId)}`
+      },
+      transaksi: {
+        title: 'Riwayat Transaksi',
+        url: () => `/api/features/transaksi/${encodeURIComponent(user.user_id ?? user.userId)}`
+      }
+    };
+
+    function formatValue(value) {
+      if (value === null || value === undefined || value === '') {
+        return '-';
+      }
+
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        return value.toLocaleString('id-ID');
+      }
+
+      return String(value);
+    }
+
+    function formatLabel(key) {
+      return key
+        .replace(/_/g, ' ')
+        .replace(/\b\w/g, letter => letter.toUpperCase());
+    }
+
+    function showRows(rows) {
+      if (!Array.isArray(rows) || rows.length === 0) {
+        panelContent.innerHTML =
+          '<div class="empty-state">Belum ada data untuk ditampilkan.</div>';
+        return;
+      }
+
+      panelContent.replaceChildren();
+
+      rows.forEach(row => {
+        const item = document.createElement('div');
+        item.className = 'data-item';
+
+        if (typeof row !== 'object' || row === null) {
+          item.textContent = formatValue(row);
+          panelContent.appendChild(item);
+          return;
+        }
+
+        Object.entries(row).forEach(([key, value]) => {
+          const line = document.createElement('div');
+          line.className = 'data-line';
+
+          const label = document.createElement('strong');
+          label.textContent = formatLabel(key);
+
+          const content = document.createElement('span');
+          content.textContent = formatValue(value);
+
+          line.append(label, content);
+          item.appendChild(line);
+        });
+
+        panelContent.appendChild(item);
+      });
+    }
+
+    async function openPage(page) {
+      const route = routes[page];
+
+      if (!route || !user) return;
+
+      panel.classList.add('visible');
+      panelTitle.textContent = route.title;
+      panelContent.textContent = 'Memuat data...';
+
+      panel.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+      });
+
+      try {
+        const response = await fetch(route.url(), {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+
+        const result = await response.json();
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Gagal mengambil data.');
+        }
+
+        const rows = Array.isArray(result)
+          ? result
+          : Array.isArray(result.data)
+            ? result.data
+            : null;
+
+        if (rows) {
+          showRows(rows);
+        } else {
+          panelContent.textContent =
+            result.message || 'Format data dari server belum sesuai.';
+        }
+
+      } catch (error) {
+        panelContent.textContent =
+          `Gagal memuat data: ${error.message}. Periksa server dan endpoint API.`;
+      }
+    }
+
+    document.querySelectorAll('[data-page]').forEach(button => {
+      button.addEventListener('click', () => {
+        openPage(button.dataset.page);
+      });
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verifikasi Pembayaran — GYM GACOR</title>
+  <link rel="stylesheet" href="/admin-payments.css?v=3">
+</head>
+<body class="admin-page">
+  <main class="page-wrap">
+    <header class="topbar">
+      <a class="brand" href="/dashboard.html">
+        <span class="brand-icon">G</span>
+        <span>GYM <b>GACOR</b></span>
+      </a>
+      <div class="top-actions">
+        <span class="member-label">ADMIN AREA</span>
+        <a class="back-button" href="/dashboard.html">Dashboard</a>
+      </div>
+    </header>
+
+    <section class="admin-hero">
+      <div class="hero-content">
+        <span class="eyebrow">GYM GACOR · ADMINISTRATION</span>
+        <h1>Payment<br><em>Verification.</em></h1>
+        <p>Kelola pembayaran member dengan memeriksa bukti transaksi sebelum memberikan persetujuan.</p>
+        <div class="hero-note"><span class="status-dot"></span> PANEL VERIFIKASI ADMIN</div>
+      </div>
+      <div class="hero-stamp"><strong>GG</strong><span>TRUST THE<br>PROCESS.</span></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">TRANSACTION MANAGEMENT</span>
+          <h2>Pembayaran masuk</h2>
+          <p>Periksa nominal dan bukti pembayaran member di bawah ini.</p>
+        </div>
+        <button class="refresh-button" id="refresh" type="button">Muat ulang</button>
+      </div>
+
+      <div class="summary-strip">
+        <div class="summary-icon">PEMBAYARAN</div>
+        <div><strong id="payment-count">—</strong><span>Menunggu verifikasi</span></div>
+        <div class="summary-caption">Pastikan pembayaran sudah diterima sebelum memilih Terima.</div>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+      <div id="payments" class="admin-list">
+        <div class="empty-state"><strong>Memuat pembayaran...</strong><span>Mohon tunggu sebentar.</span></div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <span>© 2026 GYM GACOR</span>
+      <span>TRAIN HARD. VERIFY CAREFULLY.</span>
+    </footer>
+  </main>
+  <script src="/admin-payments.js?v=3"></script>
+</body>
+</html>

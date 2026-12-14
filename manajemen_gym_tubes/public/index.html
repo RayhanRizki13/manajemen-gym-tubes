@@ -1,0 +1,154 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GYM GACOR | Login</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/auth.css">
+</head>
+
+<body>
+
+  <main class="page">
+
+    <div class="main-frame">
+
+      <header class="navbar">
+        <a href="/" class="logo">GYM GACOR</a>
+        <span class="header-caption">FITNESS AND LIFESTYLE</span>
+      </header>
+
+      <section class="hero">
+
+        <div class="hero-left">
+
+          <div class="hero-heading">
+            <span class="hero-bold">GYM</span>
+            <span class="hero-light">GACOR</span>
+          </div>
+
+          <p class="hero-description">
+            Build a stronger body and a healthier lifestyle.
+            Temukan paket gym, kelola membership, dan mulai
+            perjalanan fitness kamu bersama GYM GACOR.
+          </p>
+
+          <div class="login-area form-container" id="login">
+
+            <div class="form-heading">
+              <span class="form-label">MEMBER AREA</span>
+              <h1 id="title">Welcome Back.</h1>
+              <p id="description">
+                Masuk ke akun kamu untuk melanjutkan.
+              </p>
+            </div>
+
+            <form id="auth-form">
+
+              <div id="name-group" hidden>
+                <label for="nama">Nama lengkap</label>
+                <input
+                  id="nama"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Masukkan nama lengkap"
+                >
+              </div>
+
+              <label for="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                autocomplete="username"
+                required
+                placeholder="nama@email.com"
+              >
+
+              <div id="phone-group" hidden>
+                <label for="no_telepon">Nomor telepon</label>
+                <input
+                  id="no_telepon"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="08xxxxxxxxxx"
+                >
+              </div>
+
+              <div id="address-group" hidden>
+                <label for="alamat">Alamat</label>
+                <input
+                  id="alamat"
+                  type="text"
+                  autocomplete="street-address"
+                  placeholder="Masukkan alamat"
+                >
+              </div>
+
+              <label for="password">Password</label>
+              <input
+                id="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                placeholder="Masukkan password"
+              >
+
+              <button id="submit-button" type="submit">
+                Login
+              </button>
+
+              <p id="message" class="message" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <div class="register-switch">
+              <span id="switch-text">Belum punya akun?</span>
+              <button type="button" id="switch-mode">Register</button>
+            </div>
+
+          </div>
+
+        </div>
+
+        <div class="hero-right">
+
+          <div class="photo-container">
+            <img
+              src="/Images/gym-gacor-bg.jpg"
+              alt="Gym Gacor Fitness Center"
+            >
+
+            <div class="photo-overlay">
+              <span>YOUR FITNESS JOURNEY</span>
+              <h2>Stronger<br>Every Day.</h2>
+            </div>
+          </div>
+
+          <div class="photo-caption">
+            <span>TRAIN HARDER.</span>
+            <span>LIVE HEALTHIER.</span>
+          </div>
+
+        </div>
+
+      </section>
+
+      <footer class="footer">
+        <span>GYM GACOR © 2026</span>
+        <span>CONSISTENCY BUILDS GREATNESS.</span>
+      </footer>
+
+    </div>
+
+  </main>
+
+  <script src="/app.js"></script>
+
+</body>
+</html>

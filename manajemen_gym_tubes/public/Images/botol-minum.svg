@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f8fa"/><stop offset="1" stop-color="#e8ebef"/></linearGradient>
+ <linearGradient id="bottle" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#111820"/><stop offset=".45" stop-color="#34414b"/><stop offset="1" stop-color="#0d1218"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-30%" width="180%" height="180%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<ellipse cx="300" cy="515" rx="115" ry="20" fill="#000" opacity=".16" filter="url(#shadow)"/>
+<g>
+ <rect x="247" y="102" width="106" height="54" rx="13" fill="#111820"/>
+ <rect x="260" y="78" width="80" height="36" rx="9" fill="#242d35"/>
+ <path d="M226 158 Q226 143 245 143 H355 Q374 143 374 162 L390 440 Q392 476 357 484 H243 Q208 476 210 440 Z" fill="url(#bottle)" stroke="#0c1116" stroke-width="5"/>
+ <path d="M240 177 Q300 190 360 177" fill="none" stroke="#71808c" stroke-opacity=".5" stroke-width="5"/>
+ <path d="M246 205 V425" stroke="#87949e" stroke-opacity=".28" stroke-width="5"/>
+ <path d="M354 205 V425" stroke="#000" stroke-opacity=".22" stroke-width="7"/>
+ <g stroke="#b8c2ca" stroke-opacity=".75" stroke-width="3"><path d="M333 270 h20 M339 305 h14 M333 340 h20 M339 375 h14"/></g>
+ <text x="300" y="330" text-anchor="middle" fill="#f3f5f6" font-family="Arial,sans-serif" font-size="25" font-weight="700" letter-spacing="3">GYM</text>
+ <text x="300" y="359" text-anchor="middle" fill="#f3f5f6" font-family="Arial,sans-serif" font-size="17" font-weight="700" letter-spacing="2">BOTTLE</text>
+</g></svg>

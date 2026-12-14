@@ -1,0 +1,1266 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ==============================
+   GLOBAL
+============================== */
+
+:root {
+  --bg: #f1f0f6;
+  --surface: #faf9fd;
+  --white: #ffffff;
+  --ink: #101014;
+  --muted: #777680;
+  --line: #e6e4ec;
+  --soft: #f0eff5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.dashboard-page {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ==============================
+   MAIN PAGE
+============================== */
+
+.page-wrap {
+  width: 100%;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
+  padding: 25px clamp(28px, 5vw, 85px) 22px;
+  background: var(--surface);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.topbar {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  border-bottom: 1px solid var(--line);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.brand b {
+  font-weight: 500;
+}
+
+.brand-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 50%;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.member-label {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+}
+
+.logout-button,
+.back-button {
+  min-height: 42px;
+  padding: 11px 22px;
+  border: none;
+  border-radius: 30px;
+  background: var(--ink);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.logout-button:hover,
+.back-button:hover {
+  background: #444;
+}
+
+/* ==============================
+   HERO SECTION
+============================== */
+
+.hero {
+  min-height: 540px;
+  margin-top: 30px;
+  padding: clamp(45px, 6vw, 85px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(8, 8, 8, .88) 0%,
+      rgba(8, 8, 8, .58) 52%,
+      rgba(8, 8, 8, .12) 100%
+    ),
+    url('/Images/gym-gacor-dashboard.jpg') center 48% / cover;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, .28),
+    transparent 65%
+  );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero .eyebrow {
+  color: #dedde5;
+}
+
+.hero-content h1 {
+  margin: 0 0 12px;
+  font: 600 clamp(28px, 3vw, 42px) 'Manrope', sans-serif;
+}
+
+.hero-content h2 {
+  margin: 0;
+  font: 800 clamp(65px, 7vw, 108px)/.92 'Manrope', sans-serif;
+  letter-spacing: -6px;
+}
+
+.hero-content p {
+  max-width: 510px;
+  margin: 25px 0;
+  color: #e2e2e2;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  padding: 16px 25px;
+  border-radius: 30px;
+  background: white;
+  color: black;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: background .2s, transform .2s;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  background: #e8e7ed;
+}
+
+/* Hide decorative arrow if it remains in HTML */
+.primary-button span {
+  display: none;
+}
+
+.hero-footer {
+  position: absolute;
+  bottom: 25px;
+  left: clamp(45px, 6vw, 85px);
+  right: clamp(45px, 6vw, 85px);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #e3e3e3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+/* ==============================
+   DASHBOARD HEADING
+============================== */
+
+.dashboard-content {
+  padding: 65px 0 35px;
+}
+
+.content-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 30px;
+}
+
+.content-heading .eyebrow,
+.panel-header .eyebrow {
+  color: #85838e;
+}
+
+.content-heading h2,
+.panel-header h2 {
+  margin: 0;
+  font: 800 clamp(38px, 4vw, 54px) 'Manrope', sans-serif;
+  letter-spacing: -2.5px;
+}
+
+.content-heading p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.live-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.live-status i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4c9a70;
+}
+
+/* ==============================
+   DASHBOARD LAYOUT
+============================== */
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 25px;
+  align-items: start;
+}
+
+.main-column {
+  min-width: 0;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+/* ==============================
+   MENU CARDS
+============================== */
+
+.menu-card {
+  min-height: 230px;
+  padding: 28px;
+  border: none;
+  border-radius: 14px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+  transition: transform .2s, background .2s;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  background: #fdfcff;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .045);
+}
+
+.menu-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.menu-number {
+  color: #aaa8b2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* Hilangkan simbol dekoratif pada kartu */
+.menu-symbol {
+  display: none;
+}
+
+.menu-icon {
+  margin-top: 22px;
+  font-size: 27px;
+  color: #55535c;
+}
+
+.menu-card h3 {
+  margin: 12px 0 7px;
+  font: 800 22px 'Manrope', sans-serif;
+  letter-spacing: -.6px;
+}
+
+.menu-card p {
+  max-width: 520px;
+  margin: 0 0 22px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.menu-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-width: 155px;
+  min-height: 42px;
+  margin-top: auto;
+  padding: 12px 19px;
+  border: none;
+  border-radius: 30px;
+  background: var(--ink);
+  color: white;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.menu-button:hover {
+  background: #dedde5;
+  color: var(--ink);
+}
+
+/* Hilangkan panah di dalam tombol */
+.menu-button span {
+  display: none;
+}
+
+/* ==============================
+   PROFILE CARD
+============================== */
+
+.profile-card {
+  overflow: hidden;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  box-shadow: 0 5px 22px rgba(0, 0, 0, .025);
+}
+
+.profile-cover {
+  min-height: 140px;
+  padding: 20px;
+  display: flex;
+  align-items: flex-start;
+  background:
+    linear-gradient(90deg, #00000088, #00000020),
+    url('/Images/gym-gacor-bg.jpg') center / cover;
+  color: white;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.profile-body {
+  position: relative;
+  padding: 0 24px 25px;
+}
+
+.profile-avatar {
+  width: 68px;
+  height: 68px;
+  margin-top: -34px;
+  margin-bottom: 16px;
+  display: grid;
+  place-items: center;
+  border: 4px solid white;
+  border-radius: 50%;
+  background: #080808;
+  color: white;
+  font: 800 27px 'Manrope', sans-serif;
+}
+
+.profile-body .eyebrow {
+  color: #898791;
+  font-size: 10px;
+}
+
+.profile-body h3 {
+  margin: 0 0 7px;
+  font: 800 23px 'Manrope', sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.role-label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.profile-divider {
+  height: 1px;
+  margin: 20px 0;
+  background: var(--line);
+}
+
+.profile-info {
+  display: grid;
+  gap: 7px;
+}
+
+.profile-info span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.profile-info strong {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.profile-message {
+  margin-top: 22px;
+  padding: 19px;
+  border-radius: 13px;
+  background: var(--soft);
+}
+
+.profile-message span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.profile-message strong {
+  display: block;
+  margin-top: 8px;
+  font: 800 17px 'Manrope', sans-serif;
+}
+
+.profile-message p {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.profile-shop-link {
+  display: block;
+  margin-top: 18px;
+  padding: 13px 0 0;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+/* Hilangkan panah di link profil */
+.profile-shop-link span {
+  display: none;
+}
+
+.profile-footer {
+  padding: 15px 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   DATA PANEL
+============================== */
+
+.data-panel {
+  display: none;
+  margin-top: 28px;
+  padding: 30px;
+  border: none;
+  border-radius: 14px;
+  background: white;
+  scroll-margin-top: 25px;
+}
+
+.data-panel.visible {
+  display: block;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.panel-header h2 {
+  font-size: 32px;
+}
+
+.back-button {
+  border: none;
+  background: var(--ink);
+  color: white;
+}
+
+.back-button:hover {
+  background: #444;
+}
+
+.panel-content {
+  display: grid;
+  gap: 13px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.data-item {
+  padding: 20px;
+  border: none;
+  border-radius: 12px;
+  background: #f8f7fb;
+}
+
+.data-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eeedf2;
+  font-size: 13px;
+}
+
+.data-line:last-child {
+  border-bottom: none;
+}
+
+.data-line strong {
+  color: #55535c;
+}
+
+.data-line span {
+  color: var(--ink);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.empty-state {
+  padding: 30px;
+  border: none;
+  border-radius: 12px;
+  background: #f8f7fb;
+  color: var(--muted);
+  text-align: center;
+  font-size: 13px;
+}
+
+/* ==============================
+   FOOTER
+============================== */
+
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-top: 45px;
+  padding: 20px 0 5px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ==============================
+   LARGE SCREEN
+============================== */
+
+@media (min-width: 1500px) {
+  .page-wrap {
+    padding-left: 6vw;
+    padding-right: 6vw;
+  }
+
+  .dashboard-layout {
+    grid-template-columns: minmax(0, 1fr) 370px;
+    gap: 30px;
+  }
+
+  .menu-card {
+    min-height: 255px;
+    padding: 32px;
+  }
+
+  .menu-card h3 {
+    font-size: 24px;
+  }
+
+  .menu-card p {
+    font-size: 14px;
+  }
+
+  .profile-cover {
+    min-height: 155px;
+  }
+}
+
+/* ==============================
+   TABLET
+============================== */
+
+@media (max-width: 1050px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-card {
+    max-width: none;
+  }
+
+  .profile-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+  }
+
+  .profile-avatar {
+    grid-column: 1 / -1;
+  }
+
+  .profile-divider {
+    display: none;
+  }
+
+  .profile-message {
+    margin-top: 0;
+  }
+
+  .profile-shop-link {
+    align-self: end;
+  }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+
+@media (max-width: 650px) {
+  .page-wrap {
+    padding: 16px;
+  }
+
+  .topbar {
+    min-height: 65px;
+  }
+
+  .brand {
+    font-size: 16px;
+  }
+
+  .brand-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .top-actions {
+    gap: 10px;
+  }
+
+  .member-label {
+    display: none;
+  }
+
+  .logout-button {
+    min-height: 38px;
+    padding: 9px 16px;
+  }
+
+  .hero {
+    min-height: 430px;
+    margin-top: 20px;
+    padding: 27px;
+    border-radius: 15px;
+  }
+
+  .hero-content h1 {
+    font-size: 26px;
+  }
+
+  .hero-content h2 {
+    font-size: clamp(45px, 12vw, 70px);
+    letter-spacing: -3px;
+  }
+
+  .hero-content p {
+    font-size: 13px;
+  }
+
+  .hero-footer {
+    left: 27px;
+    right: 27px;
+    font-size: 8px;
+  }
+
+  .dashboard-content {
+    padding-top: 45px;
+  }
+
+  .content-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .content-heading h2 {
+    font-size: 38px;
+  }
+
+  .content-heading p {
+    font-size: 12px;
+  }
+
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .menu-card {
+    min-height: 205px;
+    padding: 23px;
+  }
+
+  .menu-card h3 {
+    font-size: 20px;
+  }
+
+  .menu-card p {
+    font-size: 12px;
+  }
+
+  .profile-body {
+    display: block;
+  }
+
+  .profile-divider {
+    display: block;
+  }
+
+  .profile-message {
+    margin-top: 20px;
+  }
+
+  .panel-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .panel-header h2 {
+    font-size: 26px;
+  }
+
+  .data-line {
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .data-line span {
+    text-align: left;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    font-size: 9px;
+  }
+}
+
+/* ==============================
+   SHORT SCREEN
+============================== */
+
+@media (max-height: 760px) and (min-width: 1051px) {
+  .hero {
+    min-height: 420px;
+  }
+
+  .dashboard-content {
+    padding-top: 48px;
+  }
+
+  .menu-card {
+    min-height: 220px;
+  }
+}
+
+/* =====================================
+   PERBAIKAN TAMPILAN DASHBOARD
+   DESKTOP, TABLET, DAN MOBILE
+===================================== */
+
+/* Layout utama */
+.page-wrap {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 25px clamp(16px, 4vw, 60px);
+}
+
+/* Navbar */
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 75px;
+    background: #faf9fd;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Hero */
+.hero {
+    position: relative;
+    min-height: 500px;
+    margin-top: 25px;
+    padding: clamp(30px, 5vw, 65px);
+    border-radius: 18px;
+    overflow: hidden;
+    background-position: center;
+    background-size: cover;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 750px;
+}
+
+.hero-content h1 {
+    font-size: clamp(25px, 3vw, 42px);
+    line-height: 1.2;
+}
+
+.hero-content h2 {
+    font-size: clamp(48px, 7vw, 90px);
+    line-height: .95;
+    letter-spacing: -4px;
+}
+
+.hero-content p {
+    max-width: 500px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-footer {
+    position: absolute;
+    bottom: 22px;
+    left: clamp(25px, 5vw, 65px);
+    right: clamp(25px, 5vw, 65px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Tombol hero */
+.primary-button {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 14px 27px;
+    border-radius: 30px;
+    background: white;
+    color: #101014;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+/* Dashboard */
+.dashboard-content {
+    padding: 60px 0 35px;
+}
+
+.content-heading {
+    margin-bottom: 30px;
+}
+
+.content-heading h2 {
+    font-size: clamp(36px, 4vw, 54px);
+}
+
+/* Layout card */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 25px;
+    align-items: start;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.menu-card {
+    min-width: 0;
+    min-height: 220px;
+    padding: 27px;
+    border-radius: 15px;
+    background: white;
+    transition: .25s ease;
+}
+
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+.menu-card h3 {
+    font-size: 21px;
+}
+
+.menu-card p {
+    line-height: 1.7;
+}
+
+/* Profile */
+.profile-card {
+    width: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+}
+
+.profile-body {
+    padding: 0 23px 25px;
+}
+
+/* Panel */
+.data-panel {
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+    scroll-margin-top: 90px;
+}
+
+.data-panel.visible {
+    display: block;
+}
+
+/* Footer */
+.site-footer {
+    margin-top: 40px;
+    padding: 20px 0;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 1050px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-card {
+        max-width: 100%;
+    }
+
+    .hero {
+        min-height: 460px;
+    }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+
+    .page-wrap {
+        padding: 12px 16px 25px;
+    }
+
+    /* Navbar */
+    .topbar {
+        min-height: 70px;
+        gap: 10px;
+    }
+
+    .brand {
+        font-size: 15px;
+        gap: 10px;
+    }
+
+    .brand-icon {
+        width: 37px;
+        height: 37px;
+        font-size: 17px;
+    }
+
+    .top-actions {
+        gap: 8px;
+    }
+
+    .logout-button {
+        padding: 10px 17px;
+        font-size: 11px;
+    }
+
+    /* Hero */
+    .hero {
+        min-height: 480px;
+        margin-top: 18px;
+        padding: 27px 22px 75px;
+        border-radius: 15px;
+        background-position: center;
+    }
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-content .eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(22px, 6vw, 29px);
+        line-height: 1.3;
+    }
+
+    .hero-content h2 {
+        font-size: clamp(43px, 11vw, 62px);
+        letter-spacing: -3px;
+        line-height: .95;
+    }
+
+    .hero-content p {
+        margin: 20px 0;
+        font-size: 12px;
+        line-height: 1.8;
+    }
+
+    .primary-button {
+        padding: 14px 22px;
+        font-size: 12px;
+    }
+
+    .hero-footer {
+        left: 22px;
+        right: 22px;
+        bottom: 18px;
+        font-size: 8px;
+        letter-spacing: .7px;
+    }
+
+    /* Dashboard */
+    .dashboard-content {
+        padding-top: 45px;
+    }
+
+    .content-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 25px;
+    }
+
+    .content-heading h2 {
+        font-size: 38px;
+        letter-spacing: -2px;
+    }
+
+    .content-heading p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .live-status {
+        font-size: 9px;
+    }
+
+    /* Card */
+    .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .menu-card {
+        min-height: 200px;
+        padding: 24px;
+        border-radius: 15px;
+    }
+
+    .menu-card h3 {
+        font-size: 20px;
+    }
+
+    .menu-card p {
+        font-size: 12px;
+    }
+
+    .menu-button {
+        min-height: 42px;
+    }
+
+    /* Profile */
+    .profile-body {
+        display: block;
+        padding: 0 20px 23px;
+    }
+
+    .profile-message {
+        margin-top: 20px;
+    }
+
+    /* Panel */
+    .data-panel {
+        padding: 19px;
+        margin-top: 20px;
+    }
+
+    .panel-header {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .panel-header h2 {
+        font-size: 25px;
+    }
+
+    .data-line {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .data-line span {
+        text-align: left;
+    }
+
+    /* Footer */
+    .site-footer {
+        flex-direction: column;
+        gap: 10px;
+        font-size: 9px;
+    }
+}
+
+/* =====================================
+   HP KECIL
+===================================== */
+
+@media (max-width: 380px) {
+
+    .page-wrap {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 23px 18px 70px;
+    }
+
+    .hero-content h2 {
+        font-size: 42px;
+        letter-spacing: -2.5px;
+    }
+
+    .hero-footer {
+        left: 18px;
+        right: 18px;
+        font-size: 7px;
+    }
+
+    .content-heading h2 {
+        font-size: 34px;
+    }
+
+    .menu-card {
+        padding: 20px;
+    }
+}

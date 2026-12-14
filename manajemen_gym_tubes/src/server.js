@@ -1,0 +1,17 @@
+require('dotenv').config();
+const express=require('express');
+const path=require('path');
+const pool=require('./config/db');
+const authRoutes=require('./routes/authRoutes');
+const app=express();
+const featureRoutes = require('./routes/featureRoutes');
+app.use(express.json());
+app.use(express.urlencoded({extended:false}));
+app.use(express.static(path.join(__dirname,'..','public')));
+app.use(express.json());
+app.use('/api/shop', require('./routes/shopRoutes'));
+app.use('/api/auth',authRoutes);
+app.use('/api/features', featureRoutes);
+app.get('/api/health',async(_req,res)=>{try{await pool.query('SELECT 1');res.json({status:'ok',database:'connected'});}catch(e){res.status(500).json({status:'error',database:'disconnected'});}});
+const port=Number(process.env.PORT||3000);
+app.listen(port,()=>console.log(`Manajemen Gym berjalan di http://localhost:${port}`));

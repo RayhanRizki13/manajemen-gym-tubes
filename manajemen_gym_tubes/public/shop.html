@@ -1,0 +1,196 @@
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop — GYM GACOR</title>
+  <link rel="stylesheet" href="/shop.css?v=2">
+</head>
+<body>
+
+<main class="wrap">
+
+  <!-- NAVBAR -->
+  <header class="topbar">
+    <a class="brand" href="/dashboard.html">
+      <b>G</b> GYM GACOR
+    </a>
+
+   <nav>
+  <a href="/shop.html" data-section="catalog">Katalog</a>
+  <a href="#checkout" data-section="checkout">Checkout</a>
+  <a href="#history" data-section="history">Riwayat</a>
+</nav>
+
+    <a class="back" href="/dashboard.html">Dashboard</a>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <p class="eyebrow">GYM GACOR STORE</p>
+
+      <h1>
+        Perlengkapan tepat,<br>
+        <em>latihan makin maksimal.</em>
+      </h1>
+
+      <p>
+        Mulai dari paket membership sampai perlengkapan latihan.
+        Pilih kebutuhanmu dan lanjutkan progres setiap hari.
+      </p>
+
+      <a class="red-btn" href="#catalog">
+        Lihat katalog
+      </a>
+    </div>
+
+
+  </section>
+
+  <!-- KATALOG -->
+  <section id="catalog" class="catalog">
+
+    <div class="heading">
+      <div>
+        <p class="eyebrow">PILIH KEBUTUHANMU</p>
+        <h2>Katalog produk</h2>
+        <p>
+          Temukan paket membership dan perlengkapan latihan GYM GACOR.
+        </p>
+      </div>
+
+      <small>Pilih produk untuk checkout</small>
+    </div>
+
+    <div id="product-list" class="products">
+      <div class="empty">Memuat katalog...</div>
+    </div>
+
+  </section>
+
+  <!-- CHECKOUT -->
+  <section id="checkout" class="checkout">
+
+    <div class="intro">
+      <p class="eyebrow">LANGKAH BERIKUTNYA</p>
+
+      <h2>Checkout pesanan</h2>
+
+      <p>
+        Pilih produk, tentukan metode pembayaran,
+        lalu unggah bukti setelah membayar.
+      </p>
+
+      <ul>
+        <li><b>01</b> Pilih produk</li>
+        <li><b>02</b> Pilih pembayaran</li>
+        <li><b>03</b> Upload bukti</li>
+      </ul>
+    </div>
+
+    <div class="form-card">
+
+      <form id="checkout-form">
+
+        <label for="jenis">Jenis produk</label>
+
+        <select id="jenis" required>
+          <option value="PAKET_GYM">Paket gym</option>
+          <option value="MERCHANDISE">Merchandise / Supplement</option>
+        </select>
+
+        <label for="produk">Pilih produk</label>
+        <select id="produk" required></select>
+
+        <label for="jumlah">Jumlah</label>
+        <input
+          id="jumlah"
+          type="number"
+          min="1"
+          max="20"
+          value="1"
+          required
+        >
+
+        <label for="metode">Metode pembayaran</label>
+
+        <select id="metode" required>
+          <option value="TRANSFER">Transfer bank</option>
+          <option value="QRIS">QRIS</option>
+        </select>
+
+        <button class="red-btn full" type="submit">
+          Buat transaksi
+        </button>
+
+      </form>
+
+      <p id="instruksi" class="note"></p>
+
+      <p
+        id="pesan"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <!-- UPLOAD BUKTI -->
+      <form id="proof-form" hidden>
+
+        <h3>Upload bukti pembayaran</h3>
+
+        <p class="note">
+          Format JPG, PNG, WEBP · maksimal 3 MB.
+        </p>
+
+        <label for="bukti">Pilih gambar bukti</label>
+
+        <input
+          id="bukti"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          required
+        >
+
+        <button class="red-btn full" type="submit">
+          Kirim bukti pembayaran
+        </button>
+
+      </form>
+
+    </div>
+  </section>
+
+  <!-- RIWAYAT TRANSAKSI -->
+  <section id="history" class="history">
+
+    <div class="heading">
+      <div>
+        <p class="eyebrow">PESANAN KAMU</p>
+        <h2>Riwayat transaksi</h2>
+        <p>Pantau status pesanan dan verifikasi pembayaranmu.</p>
+      </div>
+
+      <button id="refresh" class="outline" type="button">
+        Muat ulang
+      </button>
+    </div>
+
+    <div id="history-list">
+      <div class="empty">Memuat riwayat...</div>
+    </div>
+
+  </section>
+
+  <footer>
+    GYM GACOR <span>·</span> Train hard. Stay consistent.
+  </footer>
+
+</main>
+
+<script src="/shop.js?v=2"></script>
+
+</body>
+</html>
